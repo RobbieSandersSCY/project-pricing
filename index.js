@@ -4,7 +4,7 @@
  * @returns {number} the final cost after applying the discount
  */
 function applyDiscount(cost, discount) {
-  return cost * (1 + discount);
+  return cost * (1 - discount);
 }
 
 /**
@@ -31,7 +31,11 @@ function estimateHours(size) {
 }
 
 /**
- * TODO
+ * @param {string} size - "tiny", "small", "medium", or "large"
+ * @param {number} rate - hourly rate
+ * @param {boolean} isVip - checks card status
+ * @param {number} hours - estimated amount of work
+ * @return {number} final cost after calcs
  */
 function calculateProjectCost(size, rate, isVip) {
   const hours = estimateHours(size);
@@ -40,6 +44,9 @@ function calculateProjectCost(size, rate, isVip) {
   if (isVip) {
     return applyDiscount(subtotal, 0.1);
   } else {
+    console.log(subtotal)
     return subtotal;
   }
 }
+const projectCost = calculateProjectCost("tiny",15,true);
+console.log(projectCost);
