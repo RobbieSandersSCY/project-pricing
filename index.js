@@ -19,14 +19,18 @@ function applyDiscount(cost, discount) {
  * @returns {number} the number of hours the project is estimated to take
  */
 function estimateHours(size) {
+  const DAYS = 8;
+  const WEEKS = 40;
+
+
   if (size === "tiny") {
-    return 3 * 8;
+    return 3 * DAYS;
   } else if (size === "small") {
-    return 15 * 8;
+    return 15 * DAYS;
   } else if (size === "medium") {
-    return 6 * 40;
+    return 6 * WEEKS;
   } else if (size === "large") {
-    return 12 * 40;
+    return 12 * WEEKS;
   }
 }
 
@@ -40,13 +44,15 @@ function estimateHours(size) {
 function calculateProjectCost(size, rate, isVip) {
   const hours = estimateHours(size);
   const subtotal = hours * rate;
+  const VIP_DISCOUNT = 0.1;
 
   if (isVip) {
-    return applyDiscount(subtotal, 0.1);
+    return applyDiscount(subtotal, VIP_DISCOUNT);
   } else {
     console.log(subtotal)
     return subtotal;
   }
 }
-const projectCost = calculateProjectCost("tiny",15,true);
-console.log(projectCost);
+const projectCost = calculateProjectCost("large",40,true);
+// .toLocalString() converts number to string with commas in place per users location
+console.log(`$${projectCost.toLocaleString()}`);
